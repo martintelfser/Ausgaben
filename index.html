@@ -14,7 +14,7 @@ button,input,textarea{font:inherit;color:inherit}button{background:none;border:0
 :focus-visible{outline:3px solid #6a6ae0;outline-offset:2px}
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #app{height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;position:relative;background:var(--bg)}
-main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;container-type:size}
+main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;container-type:size}
 .rund.rund.rund{border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}#ko .rund.rund.rund{color:var(--k);flex:none}
 .aus{color:var(--aus)}.ein{color:var(--ein)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -159,16 +159,18 @@ header{position:relative;background:var(--top);padding:calc(10px + env(safe-area
 <button id="vor" aria-label="Zeitraum vor"><svg class="i"><use href="#i-chevron-right"/></svg></button></div>
 </header>
 <style>
-#gitter{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 4px;padding:14px 8px 24px}
-.kat{text-align:center;font-size:14px}.kat span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kat .rund{width:62px;height:62px;margin:5px auto}.kat .i{width:30px;height:30px}.kat b{font-weight:600;white-space:nowrap}
+#gitter,.geist{--U:max(100cqh - 40px,370px);--R:calc(var(--U)*.183)}.geist{--U:520px}
+#gitter{display:grid;align-items:center;grid-template-rows:var(--R) repeat(2,calc(var(--U)*.2255)) repeat(2,var(--R));grid-auto-rows:var(--R);grid-template-columns:19fr 31fr 31fr 19fr;gap:6px 0;padding:10px 6px 16px}#gitter>*{min-width:0}
+#gitter>.kat:nth-child(3),#gitter>.kat:nth-child(4n+11){position:relative;left:2cqw}#gitter>.kat:nth-child(4),#gitter>.kat:nth-child(4n+12){position:relative;left:-2cqw}#gitter>.kat.b{left:0}
+.kat{text-align:center;font-size:13px;line-height:17px}.kat>span:not(.rund){margin:0 -6px}.kat span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kat .rund{width:clamp(28px,calc(var(--R) - 42px),54px);height:auto;aspect-ratio:1;margin:3px auto}.kat .i{width:50%;height:50%}.kat b{font-weight:600;white-space:nowrap}
 .kat.leer .rund{opacity:.42}.kat.leer b{font-weight:400}.kat{color:var(--k)}.kat span:not(.rund){font-weight:500}
 .kat.b{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:16px;outline:1.5px dashed var(--line);outline-offset:1px}.kat.b b{font-weight:400;font-size:13px}.kat.zieh{opacity:.25}
 .geist{position:fixed;z-index:9;pointer-events:none;background:var(--card);border-radius:16px;box-shadow:0 8px 24px #0005;transform:translate(-50%,-55%) scale(1.08)}
-#ring{grid-column:2/4;grid-row:2/4;position:relative;align-self:center;aspect-ratio:1;width:100%}
+#ring{grid-column:2/4;grid-row:2/4;position:relative;align-self:center;justify-self:center;aspect-ratio:1;width:min(100%,calc(var(--U)*.451 + 6px))}
 #ring svg{width:100%;height:100%;display:block}
 #ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-#ring strong{font-size:clamp(17px,5.2vw,23px);font-weight:500;line-height:1.3}#ring em{font-style:normal;font-size:14px;color:var(--dim);display:flex;gap:4px;align-items:center;margin-top:4px}#ring .zwei2{font-size:clamp(14px,4.2vw,18px);line-height:1.3}#ring em .i{width:16px;height:16px}
+#ring strong{font-size:clamp(21px,6.8vw,30px);font-weight:500;line-height:1.3}#ring em{font-style:normal;font-size:14px;color:var(--dim);display:flex;gap:4px;align-items:center;margin:5px 0}#ring .zwei2{font-size:clamp(17px,5.2vw,23px);line-height:1.3}#ring em .i{width:22px;height:22px}
 .tag{display:flex;align-items:center;gap:12px;padding:16px 18px 6px;border-top:1px solid var(--line)}.tag:first-child{border:0}
 .tag>b{font-size:36px;font-weight:300;line-height:1;width:44px}.tag span{flex:1;font-size:14px;color:var(--dim)}.tag strong{font-weight:400;font-size:20px}
 .bu{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:9px 18px;min-height:60px}.bu .rund{width:46px;height:46px}
@@ -313,7 +315,7 @@ const zKat=r=>{const L=art?E:A,g=new Map(grp(r.filter(x=>x[1]===art),2)),s=sum(r
  const seg=[...teile.map(x=>[x[1],hell(kat(art,x[0]))]),...(rest>0?[[rest,'var(--grau)']]:[])];
  for(const[v,c]of seg){const l=v/s*U,gap=seg.length>1?1.6:0;ring+=`<circle cx="50" cy="50" r="${R}" fill="none" style="stroke:${c}" stroke-width="7" stroke-dasharray="${Math.max(l-gap,.5)} ${U}" stroke-dashoffset="${-off}" transform="rotate(-90 50 50)"/>`;off+=l}
  if(!s)ring=`<circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--line)" stroke-width="7"/>`;
- $('gitter').innerHTML=`<button id="ring" aria-label="Zwischen Ausgaben und Einnahmen wechseln"><svg viewBox="0 0 100 100" aria-hidden="true">${ring}</svg><div>${art?'Einnahmen':'Ausgaben'}<strong class="${art?'ein':'aus'}">${eur(s)}</strong><em>${ic('arrows-exchange')}${art?'Ausgaben':'Einnahmen'}</em><span class="zwei2 ${art?'aus':'ein'}">${eur(sum(r,1-art))}</span></div></button>`+
+ $('gitter').innerHTML=`<button id="ring" aria-label="${art?'Einnahmen':'Ausgaben'} ${eur(s)}, ${art?'Ausgaben':'Einnahmen'} ${eur(sum(r,1-art))}. Tippen zum Wechseln"><svg viewBox="0 0 100 100" aria-hidden="true">${ring}</svg><div><strong class="${art?'ein':'aus'}">${eur(s)}</strong><em>${ic('arrows-exchange')}</em><span class="zwei2 ${art?'aus':'ein'}">${eur(sum(r,1-art))}</span></div></button>`+
  L.filter(k=>bearb||!k[3]).map((k,i)=>`<button class="kat${g.get(k[0])||bearb&&!k[3]?'':' leer'}${bearb?' b':''}" style="--k:${hell(k)};order:${i}" data-k="${esc(k[0])}"${bearb?` aria-label="${esc(k[0])} bearbeiten"`:''}><span>${esc(k[0])}</span>${rund(k)}<b>${bearb?(k[3]?'ausgeblendet':'bearbeiten'):eur(g.get(k[0])||0)}</b></button>`).join('')+(bearb?`<button class="kat b" id="katNeu" style="order:999;--k:var(--ink)"><span>Neu</span><span class="rund" style="background:#5353c6">${ic('plus')}</span><b>hinzufügen</b></button>`:'')};
 
 let fk=null;
@@ -558,6 +560,14 @@ const startdaten=x=>{let d;try{d=JSON.parse(x)}catch{return hinweis('Die Datei k
 const hinweis=m=>{if($('pro').open)proSag(m);else $('neuT').textContent=m};
 $('neuGo').onclick=()=>$('csv').click();
 $('neuOhne').onclick=()=>{A=[['Essen','#8e6cc8','tools-kitchen-2',0,0,1],['Wohnen','#e33b74','home',0,0,0],['Auto','#8f8000','car',0,0,0],['Freizeit','#d95f02','beach',0,0,0],['Sonstiges','#3d5afe','dots',0,0,0]];E=[['Gehalt','#c97a00','wallet',0,0,0],['Sonstiges','#3f9445','dots',0,0,0]];Z=A.map(k=>[k[0],k[0],null,0]);einst();zeigStart(false);zeig()};
+/* Wischen: links = nächster, rechts = vorheriger Zeitraum. Bildschirmrand bleibt frei für die Zurück-Geste des Handys */
+{let w=null;const el=$('app'),ruhig=matchMedia('(prefers-reduced-motion: reduce)');
+el.addEventListener('touchstart',e=>{const t=e.touches[0];w=e.touches.length===1&&!bearb&&t.clientX>24&&t.clientX<innerWidth-24&&!e.target.closest('dialog,nav,input,select')?{x:t.clientX,y:t.clientY,z:e.timeStamp}:null},{passive:true});
+el.addEventListener('touchcancel',()=>w=null);
+el.addEventListener('touchend',e=>{if(!w)return;const t=e.changedTouches[0],dx=t.clientX-w.x,dy=t.clientY-w.y,ms=e.timeStamp-w.z;w=null;
+ if(Math.abs(dx)<55||Math.abs(dx)<2*Math.abs(dy)||ms>800||document.querySelector('dialog[open]'))return;
+ const k=$(dx<0?'vor':'zur');if(k.disabled||!k.offsetParent||getComputedStyle(k).visibility==='hidden')return;
+ keinKlick=0;k.click();if(!ruhig.matches)$('haupt').animate([{transform:`translateX(${dx<0?36:-36}px)`,opacity:.35},{transform:'none',opacity:1}],{duration:180,easing:'ease-out'})})}
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
