@@ -341,7 +341,11 @@ const zKat=r=>{const L=art?E:A,g=new Map(grp(r.filter(x=>x[1]===art),2)),s=sum(r
  if(!sp)ring=`<circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--line)" stroke-width="7"/>`;
  const spE=sum(r,1),spS=spE-sum(r,0),spq=spE&&spS>0?Math.floor(spS/spE*100):null;
  $('gitter').innerHTML=`<button id="ring" aria-label="${art?'Einnahmen':'Ausgaben'} ${eur(s)}, ${art?'Ausgaben':'Einnahmen'} ${eur(sum(r,1-art))}${spq===null?'':`, ${spq} Prozent gespart`}. Tippen zum Wechseln"><svg viewBox="0 0 100 100" aria-hidden="true">${ring}</svg><div><strong class="${art?'ein':'aus'}">${eur(s)}</strong><em>${ic('arrows-exchange')}</em><strong class="${art?'aus':'ein'}">${eur(sum(r,1-art))}</strong>${spq===null?'':`<span id="spq">${ic('pig-money')}${spq} %</span>`}</div></button>`+
- L.filter(k=>bearb||!k[3]).map((k,i)=>`<button class="kat${g.get(k[0])||bearb&&!k[3]?'':' leer'}${bearb?' b':''}" style="--k:${hell(k)};order:${i}" data-k="${esc(k[0])}"${bearb?` aria-label="${esc(k[0])} bearbeiten"`:''}><span>${esc(k[0])}</span>${rund(k)}<b>${bearb?(k[3]?'ausgeblendet':'bearbeiten'):eur(g.get(k[0])||0)}</b></button>`).join('')+(bearb?`<button class="kat b" id="katNeu" style="order:999;--k:var(--ink)"><span>Neu</span><span class="rund" style="background:#5353c6">${ic('plus')}</span><b>hinzufügen</b></button>`:'')};
+ L.filter(k=>bearb||!k[3]).map((k,i)=>`<button class="kat${g.get(k[0])||bearb&&!k[3]?'':' leer'}${bearb?' b':''}" style="--k:${hell(k)};order:${i}" data-k="${esc(k[0])}"${bearb?` aria-label="${esc(k[0])} bearbeiten"`:''}><span>${esc(k[0])}</span>${rund(k)}<b>${bearb?(k[3]?'ausgeblendet':'bearbeiten'):eur(g.get(k[0])||0)}</b></button>`).join('')+(bearb?`<button class="kat b" id="katNeu" style="order:999;--k:var(--ink)"><span>Neu</span><span class="rund" style="background:#5353c6">${ic('plus')}</span><b>hinzufügen</b></button>`:'');
+ // Außen bleibt immer Abstand zum Rand: Zu lange Namen werden etwas kleiner, erst darunter gekürzt
+ const G=$('gitter').getBoundingClientRect(),N=[...$('gitter').querySelectorAll('.kat>span:first-child')];if(!G.width)return;
+ for(const e of N){const q=e.parentNode.getBoundingClientRect();if(q.left-G.left<10||G.right-q.right<10)e.style.margin='0 6px'}
+ for(const e of N)if(e.scrollWidth>e.clientWidth)e.style.fontSize=Math.max(10.5,Math.floor(e.clientWidth/e.scrollWidth*129)/10)+'px'};
 
 let fk=null;
 const zBu=r=>{const rn=rkOffen().length;$('rkZ').hidden=!rn;$('rkZ').innerHTML=ic('luggage')+`<span>${rn} ${rn===1?'Eintrag':'Einträge'} aus der Reisekasse</span>`+ic('chevron-right');
