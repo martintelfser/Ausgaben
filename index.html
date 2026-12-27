@@ -304,7 +304,9 @@ const grp=(r,k)=>{const m=new Map;for(const x of r)m.set(x[k],(m.get(x[k])||0)+x
 const hell=k=>`light-dark(${k[1]},color-mix(in srgb,${k[1]} 66%,#fff))`;
 const rund=(k)=>`<span class="rund" style="background:${hell(k)}">${ic(k[2])}</span>`;
 
-const istZ=(y,k,subs,ohneRow)=>T.reduce((s,t)=>s+(t!==ohneRow&&!t[1]&&t[2]===k&&t[0].slice(0,4)===String(y)&&(!subs||subs.includes(t[3]))?t[4]:0),0);
+// Budgetzeilen mit der Kennung 2 (einmalige Sonderposten) zählen in der Budgetrechnung nicht mit
+const ohneB=t=>Z.some(z=>z[3]===2&&z[0]===t[2]&&z[2]?.includes(t[3]));
+const istZ=(y,k,subs,ohneRow)=>T.reduce((s,t)=>s+(t!==ohneRow&&!t[1]&&t[2]===k&&t[0].slice(0,4)===String(y)&&(subs?subs.includes(t[3]):!ohneB(t))?t[4]:0),0);
 // Hat die Unterkategorie ein eigenes Budget, gilt dieses, sonst das der ganzen Kategorie
 const budget=(y,k,sub,ohneRow)=>{const J=B[y]||{},P=Z.filter(z=>z[0]===k&&J[zk(z)]),e=sub&&P.find(z=>z[2]?.includes(sub));if(!P.length)return null;
  return e?{name:e[1]===k?k:k+' · '+e[1],ist:istZ(y,k,e[2],ohneRow),soll:J[zk(e)],fix:e[3]}:{name:k,ist:istZ(y,k,null,ohneRow),soll:P.reduce((s,z)=>s+J[zk(z)],0),fix:P.every(z=>z[3])}};
@@ -389,8 +391,8 @@ const zBud=()=>{const y=String(bj),V=$('v-bud'),h=heute(),lauf=y===h.slice(0,4),
  const de=({k,b})=>{const u=b.ist>b.soll;return`<table class="bt" style="--k:${k[1]}"><caption>${ic(k[2])}<span>${esc(k[0])}</span></caption><tbody><tr><th scope="row">Geplant</th><td>${eur(b.soll)}</td></tr><tr><th scope="row">${lauf?'Bisher ausgegeben':'Ausgegeben'}</th><td>${eur(b.ist)}</td></tr><tr class="${u?'zu':'ok'}"><th scope="row">${u?'Zu viel':'Noch übrig'}</th><td>${eur(Math.abs(b.ist-b.soll))}</td></tr></tbody></table>`};
  const gr=(t,L)=>{if(!L.length)return'';let h='';for(let i=0;i<L.length;i+=2){const R=L.slice(i,i+2),o=R.find(x=>x.k[0]===offenV);h+=R.map(ze).join('')+(R.length<2&&o?'<span></span>':'')+(o?de(o):'')}return`<h3>${t}<small>${L.length} ${L.length===1?'Kategorie':'Kategorien'}</small></h3><div class="kacs">${h}</div>`};
  const zu=is>so,m=Math.max(is,so),a=Math.min(is,so)/m*100,in1=a>16;
- V.innerHTML=`<div class="budbox"><p class="gross ${zu?'aus':'ein'}">${eur(Math.abs(so-is))}</p><p class="klein">${zu?'über dem Budget':'noch übrig'}</p><div class="stf"><i style="width:${a}%;background:#bf4a6b"></i>${zu?`<i style="width:${100-a}%;background:#74203c;border-left:2px solid var(--top)"></i>`:''}<b style="${in1?'left:14px;color:#fff':`left:calc(${zu?100:a}% + 8px)`}">${proz(is/so)} %</b></div><p class="stz"><span>${eur(is)} ausgegeben</span><span>${eur(so)} geplant</span></p></div>`+gr('Über dem Budget',ue)+gr('Im Budget',im)+(oh.length?`<p class="leise">Ohne Budget, aber mit Ausgaben: ${oh.map(x=>esc(x.k[0])).join(', ')}</p>`:'')+knopf};
-const istZ2=y=>T.reduce((s,t)=>s+(!t[1]&&t[0].slice(0,4)===y?t[4]:0),0);
+ V.innerHTML=`<div class="budbox"><p class="gross ${zu?'aus':'ein'}">${eur(Math.abs(so-is))}</p><p class="klein">${zu?'über dem Budget':'noch übrig'}</p><div class="stf"><i style="width:${a}%;background:#bf4a6b"></i>${zu?`<i style="width:${100-a}%;background:#74203c;border-left:2px solid var(--top)"></i>`:''}<b style="${in1?'left:14px;color:#fff':`left:calc(${zu?100:a}% + 8px)`}">${proz(is/so)} %</b></div><p class="stz"><span>${eur(is)} ausgegeben</span><span>${eur(so)} geplant</span></p></div>`+gr('Über dem Budget',ue)+gr('Im Budget',im)+(oh.length?`<p class="leise">Ohne Budget, aber mit Ausgaben: ${oh.map(x=>esc(x.k[0])).join(', ')}</p>`:'')+Z.filter(z=>z[3]===2).map(z=>[z,istZ(y,z[0],z[2])]).filter(x=>x[1]).map(([z,c])=>`<p class="leise">Nicht mitgerechnet: ${esc(z[0])} · ${esc(z[1])} ${eur(c)}</p>`).join('')+knopf};
+const istZ2=y=>T.reduce((s,t)=>s+(!t[1]&&t[0].slice(0,4)===y&&!ohneB(t)?t[4]:0),0);
 
 // Neu zeichnen, ohne dass die Seite dabei nach oben springt
 const zeig=()=>{const m=$('haupt'),y=m.scrollTop;malen();if(m.scrollTop!==y)m.scrollTop=y};
@@ -504,7 +506,7 @@ const zahl=v=>{v=v.replace(/[€\s]/g,'');if(!v)return 0;if(v.includes(','))v=v.
 const budSum=k=>Z.reduce((s,z)=>s+(!k||z[0]===k?(B[by]||{})[zk(z)]||0:0),0);
 const budKopf=()=>{$('budS').textContent=`Gesamt ${eur(budSum())} im Jahr`;for(const b of $('budL').querySelectorAll('h3 b'))b.textContent=eur(budSum(b.dataset.s))};
 const budMal=()=>{const J=B[by]||{},vor=B[by-1],leer=!Object.values(J).some(Boolean),K=[...new Set(Z.map(z=>z[0]))];$('budT').textContent='Budget '+by;
- $('budL').innerHTML=(leer&&vor?`<button class="mehr" id="budKopie">Budget ${by-1} übernehmen</button>`:'')+K.map(k=>{const q=Z.filter(z=>z[0]===k);return`<h3 data-h="${esc(k)}">${rund(kat(0,k))}<span>${esc(k)}</span><b data-s="${esc(k)}"></b></h3>`+q.map(z=>`<label><span>${q.length>1?esc(z[1]):'Jahresbudget'}<small>${by-1} ausgegeben: ${eur(istZ(by-1,k,z[2]))}</small></span><input id="b-${Z.indexOf(z)}" data-b="${esc(zk(z))}" inputmode="decimal" autocomplete="off" placeholder="0 €" value="${J[zk(z)]?eur(J[zk(z)]):''}"></label>`).join('')}).join('');budKopf()};
+ $('budL').innerHTML=(leer&&vor?`<button class="mehr" id="budKopie">Budget ${by-1} übernehmen</button>`:'')+K.map(k=>{const q=Z.filter(z=>z[0]===k&&z[3]!==2);return`<h3 data-h="${esc(k)}">${rund(kat(0,k))}<span>${esc(k)}</span><b data-s="${esc(k)}"></b></h3>`+q.map(z=>`<label><span>${q.length>1?esc(z[1]):'Jahresbudget'}<small>${by-1} ausgegeben: ${eur(istZ(by-1,k,z[2]))}</small></span><input id="b-${Z.indexOf(z)}" data-b="${esc(zk(z))}" inputmode="decimal" autocomplete="off" placeholder="0 €" value="${J[zk(z)]?eur(J[zk(z)]):''}"></label>`).join('')}).join('');budKopf()};
 const budAuf=(y,k)=>{by=+y;budMal();$('bud').showModal();$('bud').scrollTop=0;if(k)[...$('budL').querySelectorAll('h3')].find(h=>h.dataset.h===k)?.scrollIntoView()};
 $('budL').addEventListener('input',e=>{const c=zahl(e.target.value);e.target.setAttribute('aria-invalid',isNaN(c));if(isNaN(c)){$('budS').textContent='Bitte nur einen Betrag eingeben, z. B. 1.200 oder 350,50';return}(B[by]??={})[e.target.dataset.b]=c;einst();budKopf()});
 $('budL').addEventListener('focusout',e=>{if(e.target.dataset.b){const c=(B[by]||{})[e.target.dataset.b];e.target.value=c?eur(c):'';e.target.setAttribute('aria-invalid',false);budKopf()}});
@@ -558,10 +560,13 @@ window.APP={anmelden:()=>{$('anm').hidden=false},verbunden:w=>{wolke=w;$('anm').
  },e=>{console.error(e);$('anm').hidden=false;meldung(e.code==='permission-denied'?`Das Konto ${w.email} hat keinen Zugriff. Prüfe die Regeln in Firebase oder melde dich mit einem anderen Konto an.`:'Die Daten konnten nicht geladen werden. Bitte öffne die App neu.');$('anmW').hidden=false})}};
 
 // Startdatei (Buchungen, Kategorien, Budgets): nur in eine leere App, sonst werden bloß fehlende Buchungen ergänzt
-// Budgetdatei: füllt nur Jahre, die noch kein Budget haben
-const budgetdatei=d=>{if(!d.B||leer())return hinweis('Diese Datei passt nicht zu dieser App.');const da=new Set(Z.map(zk)),neu=[],schon=[],fehlt=new Set;
- for(const y of Object.keys(d.B).filter(y=>/^\d{4}$/.test(y)).sort()){if(Object.values(B[y]||{}).some(Boolean)){schon.push(y);continue}const J={};for(let[k,c]of Object.entries(d.B[y])){if(!Number.isInteger(c)||c<0)continue;const[a,b]=k.split('|');const R=[[0,0,a,'',0,'']];ren.forEach(u=>umRows(R,u));const n=R[0][2];k=n+'|'+(b===a?n:b);if(da.has(k))J[k]=(J[k]||0)+c;else fehlt.add(k.replace('|',' · '))}B[y]=J;neu.push(y)}
- if(neu.length){einst();einstJetzt();zeig()}
+// Budgetdatei: legt fehlende Budgetzeilen an und füllt Jahre ohne Budget. Von Hand geänderte Jahre bleiben, wie sie sind
+const budgetdatei=d=>{if(!d.B||leer())return hinweis('Diese Datei passt nicht zu dieser App.');const neu=[],schon=[],fehlt=new Set;let dazu=0;
+ const jetzt=(a,b)=>{const R=[[0,0,a,b||'']];ren.forEach(u=>umRows(R,u));return[R[0][2],R[0][3]]},key=k=>{const[a,b]=k.split('|'),n=jetzt(a)[0];return n+'|'+(b===a?n:b)};
+ for(const[a,b,c]of d.Z||[]){const[k,u]=jetzt(a,b);if(!A.some(x=>x[0]===k)||Z.some(z=>z[0]===k&&z[2]?.includes(u)&&z[1]===u))continue;const i=Z.findLastIndex(z=>z[0]===k);for(const z of Z)if(z[0]===k&&z[2]&&z[1]!==u)z[2]=z[2].filter(x=>x!==u);Z.splice(i<0?Z.length:i+1,0,[k,u,[u],c]);dazu++}
+ const da=new Set(Z.map(zk)),gleich=(x,y)=>{const f=o=>JSON.stringify(Object.entries(o||{}).filter(e=>e[1]).sort());return f(x)===f(y)},um=(o,melden)=>{const J={};for(const[k,c]of Object.entries(o||{})){if(!Number.isInteger(c)||c<0)continue;const n=key(k);if(da.has(n))J[n]=(J[n]||0)+c;else if(melden)fehlt.add(n.replace('|',' · '))}return J};
+ for(const y of Object.keys(d.B).filter(y=>/^\d{4}$/.test(y)).sort()){const voll=Object.values(B[y]||{}).some(Boolean);if(voll&&!(d.alt?.[y]&&gleich(B[y],um(d.alt[y])))){schon.push(y);continue}B[y]=um(d.B[y],true);neu.push(y)}
+ if(neu.length||dazu){einst();einstJetzt();zeig()}
  hinweis([neu.length?`Budget übernommen für ${neu.join(', ')}.`:'',schon.length?`Schon vorhanden und nicht verändert: ${schon.join(', ')}.`:'',fehlt.size?`Nicht zugeordnet: ${[...fehlt].join(', ')}.`:''].filter(Boolean).join(' '))};
 const startdaten=x=>{let d;try{d=JSON.parse(x)}catch{return hinweis('Die Datei konnte nicht gelesen werden.')}
  if(d.art==='ausgaben-budget')return budgetdatei(d);
