@@ -558,7 +558,13 @@ window.APP={anmelden:()=>{$('anm').hidden=false},verbunden:w=>{wolke=w;$('anm').
  },e=>{console.error(e);$('anm').hidden=false;meldung(e.code==='permission-denied'?`Das Konto ${w.email} hat keinen Zugriff. Prüfe die Regeln in Firebase oder melde dich mit einem anderen Konto an.`:'Die Daten konnten nicht geladen werden. Bitte öffne die App neu.');$('anmW').hidden=false})}};
 
 // Startdatei (Buchungen, Kategorien, Budgets): nur in eine leere App, sonst werden bloß fehlende Buchungen ergänzt
+// Budgetdatei: füllt nur Jahre, die noch kein Budget haben
+const budgetdatei=d=>{if(!d.B||leer())return hinweis('Diese Datei passt nicht zu dieser App.');const da=new Set(Z.map(zk)),neu=[],schon=[],fehlt=new Set;
+ for(const y of Object.keys(d.B).filter(y=>/^\d{4}$/.test(y)).sort()){if(Object.values(B[y]||{}).some(Boolean)){schon.push(y);continue}const J={};for(let[k,c]of Object.entries(d.B[y])){if(!Number.isInteger(c)||c<0)continue;const[a,b]=k.split('|');const R=[[0,0,a,'',0,'']];ren.forEach(u=>umRows(R,u));const n=R[0][2];k=n+'|'+(b===a?n:b);if(da.has(k))J[k]=(J[k]||0)+c;else fehlt.add(k.replace('|',' · '))}B[y]=J;neu.push(y)}
+ if(neu.length){einst();einstJetzt();zeig()}
+ hinweis([neu.length?`Budget übernommen für ${neu.join(', ')}.`:'',schon.length?`Schon vorhanden und nicht verändert: ${schon.join(', ')}.`:'',fehlt.size?`Nicht zugeordnet: ${[...fehlt].join(', ')}.`:''].filter(Boolean).join(' '))};
 const startdaten=x=>{let d;try{d=JSON.parse(x)}catch{return hinweis('Die Datei konnte nicht gelesen werden.')}
+ if(d.art==='ausgaben-budget')return budgetdatei(d);
  if(d.art!=='ausgaben-start'||!Array.isArray(d.T))return hinweis('Diese Datei passt nicht zu dieser App.');
  if(!leer())return hinweis('Es sind schon Daten vorhanden. Neue Buchungen bitte als CSV-Datei importieren.');
  A=d.A;E=d.E;Z=d.Z;S=d.S;B=d.B;ren=[];T.length=0;for(const t of d.T)T.push(t);sort();sichern(T);einst();einstJetzt();zeigStart(false);$('pro').close();setP('jahr',heute());zeig();toast(`${T.length.toLocaleString('de-DE')} Buchungen übernommen`)};
