@@ -15,7 +15,7 @@ button,input,textarea{font:inherit;color:inherit}button{background:none;border:0
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #app{height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;position:relative;background:var(--bg)}
 main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;container-type:size}
-.rund.rund.rund{border-radius:50%;display:grid;place-items:center;color:var(--w,#fff);flex:none}#ko .rund.rund.rund{color:var(--tw);flex:none}
+.rund.rund.rund{border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}#ko .rund.rund.rund{color:var(--tw);flex:none}
 .aus{color:var(--aus)}.ein{color:var(--ein)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -314,12 +314,12 @@ const setP=(m,s)=>{const d=dt(s),y=d.getFullYear(),mo=d.getMonth();
 const pName=()=>p.m==='jahr'?'Jahr '+p.a.slice(0,4):p.m==='monat'?f(p.a,{month:'long',year:'numeric'}):p.m==='tag'?(p.a===heute()?'Heute':f(p.a,{day:'numeric',month:'short',year:'numeric'})):p.m==='alles'?'Gesamte Zeit':f(p.a,{day:'numeric',month:'short'})+' – '+f(p.b,{day:'numeric',month:'short',year:p.m==='frei'?'numeric':undefined});
 const rows=()=>T.filter(t=>t[0]>=p.a&&t[0]<=p.b),sum=(r,t)=>r.reduce((s,x)=>x[1]===t?s+x[4]:s,0);
 const grp=(r,k)=>{const m=new Map;for(const x of r)m.set(x[k],(m.get(x[k])||0)+x[4]);return[...m].sort((a,b)=>b[1]-a[1])};
-// Helle Farben (Gelb, Hellgrün, Hellorange): dunkle Symbole darauf, und als Schrift eine abgedunkelte Fassung
+// Helle Farben (Gelb, Hellgrün, Hellorange): dunkle Schrift auf großen Flächen, kleine Symbole auf Weiß abgedunkelt
 const licht=c=>{const[r,g,b]=[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b>.35};
 const aufF=c=>licht(c)?'#2b2208':'#fff',alsT=c=>licht(c)?`light-dark(color-mix(in srgb,${c} 58%,#000),${c})`:c;
 const farbeAn=(e,c)=>{for(const[n,v]of[['--k',c],['--w',aufF(c)],['--t',alsT(c)],['--tw',licht(c)?`color-mix(in srgb,${c} 58%,#000)`:c]])e.style.setProperty(n,v)};
 const hell=k=>`light-dark(${k[1]},color-mix(in srgb,${k[1]} 66%,#fff))`;
-const rund=(k)=>`<span class="rund" style="background:${hell(k)};--w:${aufF(k[1])}">${ic(k[2])}</span>`;
+const rund=(k)=>`<span class="rund" style="background:${hell(k)}">${ic(k[2])}</span>`;
 
 // Budgetzeilen mit der Kennung 2 (einmalige Sonderposten) zählen in der Budgetrechnung nicht mit
 const ohneB=t=>Z.some(z=>z[3]===2&&z[0]===t[2]&&z[2]?.includes(t[3]));
