@@ -19,7 +19,8 @@ main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-actio
 .aus{color:var(--aus)}.ein{color:var(--ein)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pig-money" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M15 11v.01" /><path d="M5.173 8.378a3 3 0 1 1 4.656 -1.377" /><path d="M16 4v3.803a6.019 6.019 0 0 1 2.658 3.197h1.341a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-1.342c-.336 .95 -.907 1.8 -1.658 2.473v2.027a1.5 1.5 0 0 1 -3 0v-.583a6.04 6.04 0 0 1 -1 .083h-4a6.04 6.04 0 0 1 -1 -.083v.583a1.5 1.5 0 0 1 -3 0v-2l0 -.027a6 6 0 0 1 4 -10.473h2.5l4.5 -3" /></symbol>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-luggage" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M6 8a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -10" /><path d="M9 6v-1a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v1" /><path d="M6 10h12" /><path d="M6 16h12" /><path d="M9 20v1" /><path d="M15 20v1" /></symbol>
+<symbol id="i-pig-money" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M15 11v.01" /><path d="M5.173 8.378a3 3 0 1 1 4.656 -1.377" /><path d="M16 4v3.803a6.019 6.019 0 0 1 2.658 3.197h1.341a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-1.342c-.336 .95 -.907 1.8 -1.658 2.473v2.027a1.5 1.5 0 0 1 -3 0v-.583a6.04 6.04 0 0 1 -1 .083h-4a6.04 6.04 0 0 1 -1 -.083v.583a1.5 1.5 0 0 1 -3 0v-2l0 -.027a6 6 0 0 1 4 -10.473h2.5l4.5 -3" /></symbol>
 <symbol id="i-building-bank" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 21l18 0" /><path d="M3 10l18 0" /><path d="M5 6l7 -3l7 3" /><path d="M4 10l0 11" /><path d="M20 10l0 11" /><path d="M8 14l0 3" /><path d="M12 14l0 3" /><path d="M16 14l0 3" /></symbol>
 <symbol id="i-beach" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M17.553 16.75a7.5 7.5 0 0 0 -10.606 0" /><path d="M18 3.804a6 6 0 0 0 -8.196 2.196l10.392 6a6 6 0 0 0 -2.196 -8.196" /><path d="M16.732 10c1.658 -2.87 2.225 -5.644 1.268 -6.196c-.957 -.552 -3.075 1.326 -4.732 4.196" /><path d="M15 9l-3 5.196" /><path d="M3 19.25a2.4 2.4 0 0 1 1 -.25a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 1 .25" /></symbol>
 <symbol id="i-first-aid-kit" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M8 8v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /><path d="M4 10a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -8" /><path d="M10 14h4" /><path d="M12 12v4" /></symbol>
@@ -183,7 +184,7 @@ header{position:relative;background:var(--top);padding:calc(10px + env(safe-area
 </style>
 <main id="haupt">
 <section id="v-kat"><div id="gitter"></div></section>
-<section id="v-bu" hidden><button id="filt" hidden></button><div id="such"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Suchen: Kategorie, Notiz, Betrag" aria-label="Buchungen suchen"></div><p class="leise" id="treffer" aria-live="polite"></p><div id="liste"></div></section>
+<section id="v-bu" hidden><button id="filt" hidden></button><button id="rkZ" hidden></button><div id="such"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Suchen: Kategorie, Notiz, Betrag" aria-label="Buchungen suchen"></div><p class="leise" id="treffer" aria-live="polite"></p><div id="liste"></div></section>
 <style>
 #v-ue,#v-bud{padding:14px}#v-ue{padding-top:10px}
 .zwei{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:light-dark(#e3e1ea,#2c2a36);border-radius:17px;padding:3px;margin:0 auto 8px;width:232px}.zwei button{height:28px;border-radius:14px;font-size:14px;position:relative}.zwei button::after{content:"";position:absolute;inset:-9px 0}.zwei [aria-pressed=true]{background:var(--card);font-weight:600}.zwei #zA[aria-pressed=true]{color:var(--aus)}.zwei #zE[aria-pressed=true]{color:var(--ein)}
@@ -236,6 +237,12 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-heig
 #detL{flex:1;overflow-y:auto;padding:8px 20px 16px}#detL button{display:flex;align-items:center;gap:18px;width:100%;text-align:left;padding:9px 0}#detL button>span{flex:1}
 #det footer{display:grid;grid-template-columns:1fr 1fr;background:var(--top);color:var(--ink);padding:12px 0 calc(14px + env(safe-area-inset-bottom))}#det footer button{display:grid;justify-items:center;gap:5px;font-size:15px}#det footer span{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--pill)}
 .kat{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#rkZ{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:12px 16px 0;min-height:52px;padding:0 14px;border-radius:16px;background:color-mix(in srgb,#bf4a6b 13%,var(--card));font-weight:600;font-size:16px;text-align:left}#rkZ[hidden]{display:none}#rkZ span{flex:1}#rkZ .i:first-child{color:light-dark(#a83a5a,#ee8fa9)}
+#nav button>span{position:relative}#nav em{position:absolute;top:-3px;right:6px;min-width:18px;height:18px;border-radius:9px;background:#bf4a6b;color:#fff;font:600 12px/18px inherit;font-size:12px;line-height:18px;font-style:normal;padding:0 5px;box-sizing:border-box}
+#rk{overflow:hidden;max-height:88%}#rk[open]{display:flex;flex-direction:column}.rkk{display:flex;align-items:center;gap:14px;padding:18px 12px 14px 20px;background:var(--top)}.rkk>.i{width:28px;height:28px;color:light-dark(#a83a5a,#ee8fa9)}.rkk div{flex:1}.rkk h2{margin:0;font-size:20px;font-weight:600;outline:0}.rkk p{margin:2px 0 0;font-size:14px;color:var(--dim)}#rkZu{width:44px;height:44px;display:grid;place-items:center}
+#rkL{overflow-y:auto;padding:4px 16px 12px;flex:1}.rkr{display:flex;align-items:center;gap:10px;margin:16px 4px 4px;font-size:17px;font-weight:600}.rkr span{flex:1}.rkr select{font:inherit;font-size:15px;font-weight:500;color:var(--ink);background:var(--pill);border:0;border-radius:18px;height:36px;padding:0 12px;max-width:60%}
+.rkb{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;text-align:left;border-top:1px solid var(--line)}.rkr+.rkb{border-top:0}.rkb i{width:24px;height:24px;border-radius:7px;border:2px solid var(--grau);display:grid;place-items:center;flex:none;color:#fff}.rkb[aria-checked=true] i{background:#bf4a6b;border-color:#bf4a6b}.rkb i .i{width:18px;height:18px;visibility:hidden}.rkb[aria-checked=true] i .i{visibility:visible}.rkb span{flex:1;min-width:0}.rkb small{display:block;color:var(--dim);font-size:13.5px}.rkb b{font-weight:600;white-space:nowrap}.rkb u{text-decoration:none;font-size:12.5px;font-weight:600;border-radius:9px;padding:1px 7px;margin-left:6px;background:var(--pill)}.rkb[aria-checked=false]{color:var(--dim)}
+.rkf{display:flex;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.rkf button{height:50px;border-radius:25px;font-weight:600;font-size:16px;padding:0 20px;background:var(--pill)}#rkOk{flex:1;background:#bf4a6b;color:#fff}.rkf button:disabled{opacity:.45}
 #filt{display:flex;align-items:center;gap:8px;margin:12px 16px 0;min-height:44px;padding:0 8px 0 16px;border-radius:22px;background:var(--fk);color:#fff;font-weight:500}#filt .i{width:20px;height:20px}
 #pro{margin:calc(58px + env(safe-area-inset-top)) auto auto;width:calc(100% - 20px);max-width:540px;border-radius:22px;padding:14px 18px 18px;max-height:85%}#pro .kopf{display:flex;align-items:center;gap:12px}#pro .kopf>.i{width:30px;height:30px}#pro h2{flex:1;font-size:20px;font-weight:500;margin:0;outline:0}#proZu{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px}
 .ze{display:flex;align-items:center;gap:14px;padding:12px 3px;border-top:1px solid var(--line);overflow-wrap:anywhere}.ze small{display:block;font-size:13px;color:var(--dim)}
@@ -279,6 +286,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-heig
 <dialog id="det" aria-labelledby="detT"><div id="detK"></div><div id="detL"></div><footer><button id="detB"><span></span>Bearbeiten</button><button id="detTr"><span></span>Transaktionen</button></footer></dialog>
 <dialog id="ked" aria-labelledby="kedT"><header class="dk"><h2 id="kedT" tabindex="-1" autofocus></h2><button id="kedZu" aria-label="Schließen"><svg class="i"><use href="#i-x"/></svg></button></header><div id="kedL"></div><footer><p id="kedF" aria-live="polite"></p><button id="kedOk">Speichern</button></footer></dialog>
 <dialog id="bud" aria-labelledby="budT"><header><button id="budZur" aria-label="Jahr zurück"><svg class="i"><use href="#i-chevron-left"/></svg></button><div><h2 id="budT" tabindex="-1" autofocus style="outline:0"></h2><p id="budS" aria-live="polite"></p></div><button id="budVor" aria-label="Jahr vor"><svg class="i"><use href="#i-chevron-right"/></svg></button><button id="budZu" aria-label="Schließen"><svg class="i"><use href="#i-x"/></svg></button></header><div id="budL"></div></dialog>
+<dialog id="rk" aria-labelledby="rkT"><div class="rkk"><svg class="i"><use href="#i-luggage"/></svg><div><h2 id="rkT" tabindex="-1" autofocus>Aus der Reisekasse</h2><p id="rkS"></p></div><button id="rkZu" aria-label="Schließen"><svg class="i"><use href="#i-x"/></svg></button></div><div id="rkL"></div><div class="rkf"><button id="rkWeg">Weglassen</button><button id="rkOk"></button></div></dialog>
 <dialog id="zeit" aria-labelledby="zrT"><div id="zr"><h2 id="zrT" tabindex="-1" autofocus style="outline:0">Zeitraum</h2><div id="zg"></div></div></dialog>
 <script>
 {
@@ -313,21 +321,22 @@ const budget=(y,k,sub,ohneRow)=>{const J=B[y]||{},P=Z.filter(z=>z[0]===k&&J[zk(z
 const jahrPos=y=>{const h=heute();return h.slice(0,4)===y?tage(y+'-01-01',h)/tage(y+'-01-01',y+'-12-31'):h.slice(0,4)>y?1:0};
 const farbe=(a,y,fix)=>a>1?'var(--aus)':!fix&&a>jahrPos(y)?'var(--warn)':'var(--ein)',proz=a=>Math.round(a*100)===100&&a!==1?(a>1?101:99):Math.round(a*100);
 const zKat=r=>{const L=art?E:A,g=new Map(grp(r.filter(x=>x[1]===art),2)),s=sum(r,art);let off=0,ring='';const R=44,U=2*Math.PI*R;
- const teile=[...g].filter(x=>x[1]/s>=.015);const rest=s-teile.reduce((a,x)=>a+x[1],0);
+ const sp=[...g].reduce((a,x)=>a+Math.max(x[1],0),0),teile=[...g].filter(x=>x[1]>0&&x[1]/sp>=.015);const rest=sp-teile.reduce((a,x)=>a+x[1],0);
  const seg=[...teile.map(x=>[x[1],hell(kat(art,x[0]))]),...(rest>0?[[rest,'var(--grau)']]:[])];
- for(const[v,c]of seg){const l=v/s*U,gap=seg.length>1?1.6:0;ring+=`<circle cx="50" cy="50" r="${R}" fill="none" style="stroke:${c}" stroke-width="7" stroke-dasharray="${Math.max(l-gap,.5)} ${U}" stroke-dashoffset="${-off}" transform="rotate(-90 50 50)"/>`;off+=l}
- if(!s)ring=`<circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--line)" stroke-width="7"/>`;
+ for(const[v,c]of seg){const l=v/sp*U,gap=seg.length>1?1.6:0;ring+=`<circle cx="50" cy="50" r="${R}" fill="none" style="stroke:${c}" stroke-width="7" stroke-dasharray="${Math.max(l-gap,.5)} ${U}" stroke-dashoffset="${-off}" transform="rotate(-90 50 50)"/>`;off+=l}
+ if(!sp)ring=`<circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--line)" stroke-width="7"/>`;
  const spE=sum(r,1),spS=spE-sum(r,0),spq=spE&&spS>0?Math.floor(spS/spE*100):null;
  $('gitter').innerHTML=`<button id="ring" aria-label="${art?'Einnahmen':'Ausgaben'} ${eur(s)}, ${art?'Ausgaben':'Einnahmen'} ${eur(sum(r,1-art))}${spq===null?'':`, ${spq} Prozent gespart`}. Tippen zum Wechseln"><svg viewBox="0 0 100 100" aria-hidden="true">${ring}</svg><div><strong class="${art?'ein':'aus'}">${eur(s)}</strong><em>${ic('arrows-exchange')}</em><strong class="${art?'aus':'ein'}">${eur(sum(r,1-art))}</strong>${spq===null?'':`<span id="spq">${ic('pig-money')}${spq} %</span>`}</div></button>`+
  L.filter(k=>bearb||!k[3]).map((k,i)=>`<button class="kat${g.get(k[0])||bearb&&!k[3]?'':' leer'}${bearb?' b':''}" style="--k:${hell(k)};order:${i}" data-k="${esc(k[0])}"${bearb?` aria-label="${esc(k[0])} bearbeiten"`:''}><span>${esc(k[0])}</span>${rund(k)}<b>${bearb?(k[3]?'ausgeblendet':'bearbeiten'):eur(g.get(k[0])||0)}</b></button>`).join('')+(bearb?`<button class="kat b" id="katNeu" style="order:999;--k:var(--ink)"><span>Neu</span><span class="rund" style="background:#5353c6">${ic('plus')}</span><b>hinzufügen</b></button>`:'')};
 
 let fk=null;
-const zBu=r=>{$('filt').hidden=!fk;if(fk){const k=kat(fk.t,fk.k);r=r.filter(t=>t[1]===fk.t&&t[2]===fk.k&&(fk.u==null||t[3]===fk.u));$('filt').style.setProperty('--fk',k[1]);$('filt').innerHTML=esc(fk.k)+(fk.u==null?'':' · '+esc(fk.u||'ohne Unterkategorie'))+ic('x');$('filt').setAttribute('aria-label','Filter entfernen')}
+const zBu=r=>{const rn=rkOffen().length;$('rkZ').hidden=!rn;$('rkZ').innerHTML=ic('luggage')+`<span>${rn} ${rn===1?'Eintrag':'Einträge'} aus der Reisekasse</span>`+ic('chevron-right');
+ $('filt').hidden=!fk;if(fk){const k=kat(fk.t,fk.k);r=r.filter(t=>t[1]===fk.t&&t[2]===fk.k&&(fk.u==null||t[3]===fk.u));$('filt').style.setProperty('--fk',k[1]);$('filt').innerHTML=esc(fk.k)+(fk.u==null?'':' · '+esc(fk.u||'ohne Unterkategorie'))+ic('x');$('filt').setAttribute('aria-label','Filter entfernen')}
  const q=$('q').value.trim().toLowerCase();if(q)r=r.filter(t=>(t[2]+' '+t[3]+' '+t[5]+' '+eur(t[4])+' '+(t[4]/100).toFixed(2).replace('.',',')).toLowerCase().includes(q));
  $('treffer').textContent=q||fk?`${r.length} Treffer · Ausgaben ${eur(sum(r,0))} · Einnahmen ${eur(sum(r,1))}`:`${r.length.toLocaleString('de-DE')} Buchungen`;
  const tg=new Map;for(const t of r)tg.set(t[0],(tg.get(t[0])||0)+(t[1]?t[4]:-t[4]));let d='',h='';
  for(const t of r.slice(0,max)){if(t[0]!==d){d=t[0];const s=tg.get(d);h+=`<div class="tag"><b>${dt(d).getDate()}</b><span>${f(d,{weekday:'long'})}<br>${f(d,{month:'long',year:'numeric'})}</span><strong class="${s<0?'aus':'ein'}">${s>0?'+':''}${eur(Math.abs(s))}</strong></div>`}
-  h+=`<button class="bu" data-i="${T.indexOf(t)}">${rund([0,kat(t[1],t[2])[1],ukI(t[1],t[2],t[3])])}<span>${esc(t[2])}${t[3]?' ('+esc(t[3])+')':''}${t[5]?`<small>${esc(t[5])}</small>`:''}</span><b class="${t[1]?'ein':'aus'}">${t[1]?'+':''}${eur(t[4])}</b></button>`}
+  h+=`<button class="bu" data-i="${T.indexOf(t)}">${rund([0,kat(t[1],t[2])[1],ukI(t[1],t[2],t[3])])}<span>${esc(t[2])}${t[3]?' ('+esc(t[3])+')':''}${t[5]?`<small>${esc(t[5])}</small>`:''}</span><b class="${t[1]||t[4]<0?'ein':'aus'}">${t[1]||t[4]<0?'+':''}${eur(Math.abs(t[4]))}</b></button>`}
  $('liste').innerHTML=(h||'<p class="leise">Keine Buchungen gefunden.</p>')+(r.length>max?'<button class="mehr" id="mehr">Mehr anzeigen</button>':'')};
 
 let bj=null,offenV=null,alle=false,bw=null;
@@ -402,7 +411,7 @@ const malen=()=>{const r=rows(),s=sum(r,1)-sum(r,0);$('standB').textContent=eur(
  for(const b of['zur','vor'])$(b).style.visibility=tab!=='bud'&&(p.m==='alles'||p.m==='frei')?'hidden':'';
  for(const t of['kat','bu','bud','ue'])$('v-'+t).hidden=t!==tab;if(tab!=='kat')bearb=false;$('stift').hidden=tab!=='kat';$('stift').className=bearb?'an':'';$('stift').innerHTML=bearb?'Fertig':ic('pencil');$('stift').setAttribute('aria-label',bearb?'Bearbeiten beenden':'Kategorien bearbeiten');$('standH').hidden=!bearb;$('standT').hidden=$('standB').hidden=bearb;$('zurZeile').hidden=bearb;
  const nurT={ue:'Vergleich',bud:'Budget'}[tab];$('stand').className=nurT?'nurT':'';if(nurT){$('standT').textContent=nurT;$('standB').hidden=true}else $('standT').textContent='Saldo';$('profil').hidden=bearb;$('plus').hidden=tab!=='bu';
- $('nav').innerHTML=[['kat','chart-donut','Kategorien'],['bu','receipt','Transaktionen'],['bud','wallet','Budget'],['ue','chart-bar','Vergleich']].map(([i,c,n])=>`<button data-t="${i}"${tab===i?' aria-current="page"':''}><span>${ic(c)}</span>${n}</button>`).join('');
+ $('nav').innerHTML=[['kat','chart-donut','Kategorien'],['bu','receipt','Transaktionen',rkOffen().length],['bud','wallet','Budget'],['ue','chart-bar','Vergleich']].map(([i,c,n,z])=>`<button data-t="${i}"${tab===i?' aria-current="page"':''}><span>${ic(c)}${z?`<em aria-label="${z} neue aus der Reisekasse">${z}</em>`:''}</span>${n}</button>`).join('');
  ({kat:zKat,bu:zBu,bud:zBud,ue:zUe})[tab](r)};
 let tt;const toast=s=>{$('toast').textContent=s;$('toast').classList.add('da');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('da'),3500)};
 
@@ -411,7 +420,7 @@ const subsAuto=(t,k)=>{const j=plus(heute(),-365),m=new Map;for(const x of T)if(
 const uk=(t,k)=>S[t+'|'+k]??=subsAuto(t,k).map(n=>[n,0,'']);
 const ukI=(t,k,u)=>u&&uk(t,k).find(x=>x[0]===u)?.[2]||kat(t,k)[2];
 const subs=(t,k)=>{const L=uk(t,k).filter(u=>!u[1]).map(u=>u[0]);if(ed?.sub&&!L.includes(ed.sub))L.unshift(ed.sub);return L};
-const auf=(t,k,row)=>{ed={t,k,row,sub:row?row[3]:'',x:row?(row[4]/100).toFixed(2).replace('.',',').replace(/,00$/,''):'',d:row?row[0]:null};$('notiz').value=row?row[5]:'';$('fehler').textContent='';$('weg').hidden=!row;malEin();if(!$('ein').open)$('ein').showModal();$('ein').focus()};
+const auf=(t,k,row)=>{if(row&&row[4]<0)return toast('Ausgleich aus der Reisekasse. Ändern kannst du ihn dort.');ed={t,k,row,sub:row?row[3]:'',x:row?(row[4]/100).toFixed(2).replace('.',',').replace(/,00$/,''):'',d:row?row[0]:null};$('notiz').value=row?row[5]:'';$('fehler').textContent='';$('weg').hidden=!row;malEin();if(!$('ein').open)$('ein').showModal();$('ein').focus()};
 const malEin=()=>{const k=kat(ed.t,ed.k),c=$('ko');$('ein').style.setProperty('--k',k[1]);c.style.background=k[1];c.querySelector('.rund').innerHTML=ic(k[2]);c.querySelector('.rund').style.color=k[1];c.querySelector('small').textContent=ed.t?'Einnahme':'Ausgabe';c.querySelector('b').textContent=ed.k;
  const s=subs(ed.t,ed.k);$('chips').hidden=!s.length;const sl=$('chips').scrollLeft;$('chips').innerHTML=s.map(n=>`<button data-s="${esc(n)}" aria-pressed="${ed.sub===n}">${ic(ukI(ed.t,ed.k,n))}${esc(n)}</button>`).join('');$('chips').scrollLeft=sl;malB()};
 const malB=()=>{const re=/\d[÷×−+]\d/.test(ed.x);$('betrag').querySelector('b').textContent=(ed.x||'0').replace(/(\d+)(,\d*)?/g,(m,g,k)=>g.replace(/\B(?=(\d{3})+$)/g,'.')+(k||''))+' €';$('betrag').querySelector('small').textContent=re?'= '+eur(rechne(ed.x)):'';
@@ -450,7 +459,7 @@ const csvLies=x=>{x=x.replace(/^\ufeff/,'');const e=x.split('\n',1)[0],tz=(e.mat
 let impN=null;
 const csvPruef=x=>{const R=csvLies(x),k=(R[0]||[]).map(s=>s.trim().toUpperCase()),iD=k.indexOf('DATUM'),iT=k.indexOf('TYP'),iK=k.indexOf('ZUM KONTO/ZUR KATEGORIE'),iB=k.indexOf('BETRAG'),iW=k.indexOf('WÄHRUNG'),iN=k.indexOf('NOTIZEN');if([iD,iT,iK,iB].some(i=>i<0))return null;
  const N=[];let schlecht=0;for(const z of R.slice(1)){if(z.length<k.length-1||!z.some(v=>v.trim()))continue;const d=z[iD].trim().match(/^(\d\d?)\.(\d\d?)\.(\d{4}|\d\d)$/),t=['Ausgabe','Einnahme'].indexOf(z[iT].trim()),b=z[iB].trim(),c=Math.round(parseFloat(b.includes(',')?b.replace(/\./g,'').replace(',','.'):b)*100),m=z[iK].trim().match(/^(.*?)(?: \((.*)\))?$/);
-  const dat=d&&`${d[3].length===2?'20'+d[3]:d[3]}-${d[2].padStart(2,'0')}-${d[1].padStart(2,'0')}`;if(!d||iso(dt(dat))!==dat||t<0||!(c>0)||!m[1].trim()||iW>=0&&z[iW].trim()&&z[iW].trim()!=='EUR'){schlecht++;continue}
+  const dat=d&&`${d[3].length===2?'20'+d[3]:d[3]}-${d[2].padStart(2,'0')}-${d[1].padStart(2,'0')}`;if(!d||iso(dt(dat))!==dat||t<0||!c||!m[1].trim()||iW>=0&&z[iW].trim()&&z[iW].trim()!=='EUR'){schlecht++;continue}
   N.push([dat,t,m[1].trim(),(m[2]||'').trim(),c,iN<0?'':(z[iN]||'')])}
  ren.forEach(u=>umRows(N,u));const key=t=>JSON.stringify([...t.slice(0,5),t[5].trim()]),da=new Map;for(const t of T)da.set(key(t),(da.get(key(t))||0)+1);
  const neuR=N.filter(t=>{const n=da.get(key(t))||0;if(n){da.set(key(t),n-1);return false}return true});return{neuR,schon:N.length-neuR.length,schlecht}};
@@ -543,20 +552,62 @@ let tagAlt=heute();const tagNeu=()=>{const h=heute();if(h===tagAlt)return;const 
 
 const uebernehmen=docs=>{const da=new Map(T.map(t=>[t[6],t])),N=[];
  for(const[id,d]of docs){if(id==='einst'){if(d.j&&d.j!==einstText&&!einstUhr){try{const x=JSON.parse(d.j);A=x.A||[];E=x.E||[];Z=x.Z||[];S=x.S||{};B=x.B||{};ren=x.ren||[];einstText=d.j}catch(e){console.error(e)}}}
+  else if(id==='reise'){try{rk=JSON.parse(d.j)}catch(e){console.error(e)}}
   else if(/^b\d{4}$/.test(id))for(const[k,v]of Object.entries(d.b||{})){try{const n=JSON.parse(v),a=da.get(k);if(!Array.isArray(n)||n.length<6)continue;if(a){a.splice(0,6,...n);N.push(a)}else N.push([...n,k])}catch{}}}
  T.length=0;for(const t of N)T.push(t);sort()};
 const leer=()=>!T.length&&!A.length&&!E.length;
 const zeigStart=an=>{$('neu').hidden=!an};
 const meldung=m=>{$('anmT').textContent=m};
 
-window.APP={anmelden:()=>{$('anm').hidden=false},verbunden:w=>{wolke=w;$('anm').hidden=true;
+// Reisekasse: Einträge neuer Reisen werden vorgeschlagen und erst nach Bestätigung zu Buchungen.
+// rk = {seit: ab wann Reisen zählen, u: Reise -> Unterkategorie, v: Eintrag -> zuletzt bestätigter Stand,
+//       alt: schon früher angelegte Reisen, die erst stattfinden, offen: davon noch nicht abgeglichen}
+let rk=null,rkR=[],rkX=[],rkFrisch=false,rkAus=new Set,eigenFrisch=false;
+const rkKat=()=>{const R=[[0,0,'Urlaub','']];ren.forEach(u=>umRows(R,u));return A.find(k=>k[0]===R[0][2])?.[0]||null};
+const rkSpeichern=()=>wolke?.reise(JSON.stringify(rk)).catch(abgelehnt);
+const rkNeu=()=>rk?rkR.filter(t=>t.created>rk.seit||rk.alt.includes(t.id)):[];
+const rkJahr=s=>{const m=s.match(/(?:'|’|20)(\d\d)\s*$/);return m?+m[1]:null},rkName=s=>s.replace(/[\s,-]*(?:'|’|20)\d\d\s*$/,'').trim();
+// Passende vorhandene Unterkategorie: gleicher Name und kein früheres Jahr
+const rkPasst=t=>{const k=rkKat(),n=s=>rkName(s).toLowerCase().replace(/[^a-zäöüß]/g,''),x=n(t.name),j=rkJahr(t.name),c=new Date(t.created).getFullYear()%100;return k&&x?uk(0,k).find(u=>{const y=n(u[0]),v=rkJahr(u[0]);return y&&(y===x||Math.min(x.length,y.length)>3&&(x.startsWith(y)||y.startsWith(x)))&&v!==null&&(j===null?v>=c:v===j)})?.[0]:undefined};
+// Beim Verknüpfen: Was in der Reisekasse schon steht, gilt als erfasst. Gleiche Beträge werden mit der Buchung verbunden
+const rkAbgleich=()=>{if(!rk?.offen?.length||!rkFrisch)return;const set=[],weg=[];
+ for(const tr of rk.offen){const t=rkR.find(z=>z.id===tr);if(!t)continue;const u=rkSub(t),k=rkKat();rk.u[tr]=u;for(const x of rkX.filter(x=>x.trip===tr&&x.created<=rk.seit)){const w=rkWert(x);if(!w)continue;rk.v[x.id]=rkSig(x);const M=T.filter(b=>!b[1]&&b[2]===k&&b[3]===u&&b[4]===w&&!b[6].startsWith('rk')),b=M.find(b=>b[0]===x.date)||M[0];if(b){weg.push([b[6],b[0]]);b[6]='rk'+x.id;set.push(b)}}}
+ rk.offen=[];rkSpeichern();sichern(set,weg)};
+// Eigene Zahlung zählt voll, Ausgleich an die Partnerin kommt dazu, Ausgleich von ihr wird abgezogen
+const rkWert=x=>{const c=Math.round(x.amt*100);return x.kind==='settle'?(x.payer?-c:c):x.payer?0:c};
+const rkText=(x,u='')=>x.kind==='settle'?(x.payer?'Ausgleich erhalten':'Ausgleichszahlung')+(u?' '+u:''):x.note?x.cat+': '+x.note:x.cat;
+const rkSig=x=>JSON.stringify([x.trip,x.date,rkWert(x),rkText(x)]);
+const rkOffen=()=>{if(!rk||!bereit)return[];const N=new Map(rkNeu().map(t=>[t.id,t])),L=[],da=new Set;
+ for(const x of rkX){if(!N.has(x.trip)||!x.date||rk.offen.includes(x.trip))continue;da.add(x.id);const w=rkWert(x),v=rk.v[x.id],b=T.find(t=>t[6]==='rk'+x.id);if(w){if(!v||v!==rkSig(x))L.push({id:x.id,x,art:b?'geändert':'neu',trip:x.trip,b,alt:!b&&!!v})}else if(b)L.push({id:x.id,x:null,art:'gelöscht',trip:x.trip,b})}
+ if(rkFrisch)for(const t of T)if(t[6]?.startsWith('rk')&&rk.v[t[6].slice(2)]&&!da.has(t[6].slice(2)))L.push({id:t[6].slice(2),x:null,art:'gelöscht',trip:'',b:t});
+ return L.sort((a,b)=>(a.x?.date||a.b[0])<(b.x?.date||b.b[0])?1:-1)};
+const rkSub=t=>{const k=rkKat(),L=k?uk(0,k):[],g=rk.u[t.id];if(g!==undefined)return g;const p=L.find(u=>u[0]===t.name)?.[0]||rkPasst(t);if(p)return p;const d=rkX.filter(e=>e.trip===t.id&&e.date).map(e=>e.date).sort().at(-1)||heute(),j=rkJahr(t.name);return`${rkName(t.name)||t.name} '${String(j??d.slice(2,4)).padStart(2,'0')}`};
+// Auswahl: Vorschlag, dasselbe Ziel ein Jahr später, vorhandene Unterkategorien
+const rkWahl=(t,k)=>{const z=rkSub(t),j=rkJahr(z);return[...new Set([z,...(uk(0,k).some(u=>u[0]===z)||j===null?[]:[`${rkName(z)} '${String((j+1)%100).padStart(2,'0')}`]),...uk(0,k).filter(u=>!u[1]).map(u=>u[0])])]};
+const rkMal=()=>{const L=rkOffen(),N=new Map(rkNeu().map(t=>[t.id,t])),k=rkKat();if(!L.length){$('rk').close();return}
+ const an=L.filter(o=>!rkAus.has(o.id)),s=an.reduce((a,o)=>a+(o.x?rkWert(o.x):0)-(o.art==='neu'?0:o.b?.[4]||0),0);$('rkS').textContent=`${s<0?'−':'+'}${eur(Math.abs(s))} bei ${k||'Urlaub'}`;
+ $('rkL').innerHTML=[...new Set(L.map(o=>o.trip))].map(tr=>{const t=N.get(tr),z=t&&rkSub(t),O=t&&k?rkWahl(t,k):[];return`<div class="rkr"><span>${esc(t?.name||'Gelöscht')}</span>${O.length?`<select data-rs="${esc(tr)}" aria-label="Unterkategorie">${O.map(n=>`<option${n===z?' selected':''}>${esc(n)}</option>`).join('')}</select>`:''}</div>`+
+  L.filter(o=>o.trip===tr).map(o=>{const c=o.x?rkWert(o.x):o.b[4],d=o.x?.date||o.b[0];return`<button class="rkb" role="checkbox" aria-checked="${!rkAus.has(o.id)}" data-rk="${esc(o.id)}"><i>${ic('check')}</i><span>${esc(o.x?rkText(o.x,z):o.b[5]||'Buchung')}${o.alt?'<u>prüfen</u>':o.art==='neu'?'':`<u>${o.art}</u>`}<small>${f(d,{weekday:'short',day:'numeric',month:'long'})}</small></span><b class="${c<0?'ein':'aus'}"${o.x?'':' style="text-decoration:line-through"'}>${c<0?'−':''}${eur(Math.abs(c))}</b></button>`}).join('')}).join('');
+ $('rkOk').textContent=an.length===L.length&&L.length>1?`Alle ${L.length} übernehmen`:`${an.length} übernehmen`;$('rkOk').disabled=$('rkWeg').disabled=!an.length};
+const rkAuf=()=>{rkAus.clear();for(const o of rkOffen())if(o.alt)rkAus.add(o.id);rkMal();if(rkOffen().length)$('rk').showModal()};
+const rkFertig=nehmen=>{const L=rkOffen().filter(o=>!rkAus.has(o.id)),N=new Map(rkNeu().map(t=>[t.id,t])),k=rkKat();if(!L.length)return;if(nehmen&&!k){toast('Es fehlt die Kategorie Urlaub.');return}
+ const set=[],weg=[];for(const o of L){if(!o.x){if(nehmen){T.splice(T.indexOf(o.b),1);weg.push([o.b[6],o.b[0]])}else{const n=[...o.b.slice(0,6),neueId()];T.splice(T.indexOf(o.b),1,n);weg.push([o.b[6],o.b[0]]);set.push(n)}delete rk.v[o.id];continue}
+  rk.v[o.id]=rkSig(o.x);if(!nehmen&&!o.b)continue;const t=N.get(o.trip),u=rkSub(t);if(!nehmen)continue;rk.u[t.id]=u;if(!uk(0,k).some(z=>z[0]===u))uk(0,k).unshift([u,0,'plane']);
+  const n=[o.x.date,0,k,u,rkWert(o.x),rkText(o.x,u)];if(o.b){const alt=o.b[0];o.b.splice(0,6,...n);if(alt.slice(0,4)!==n[0].slice(0,4))weg.push([o.b[6],alt]);set.push([...n,o.b[6]])}else{n.push('rk'+o.id);T.push(n);set.push([...n])}}
+ rkSpeichern();sichern(set,weg);einst();einstJetzt();sort();$('rk').close();zeig();toast(nehmen?`${L.length} ${L.length===1?'Eintrag':'Einträge'} übernommen`:`${L.length} ${L.length===1?'Eintrag':'Einträge'} weggelassen`)};
+$('rkL').addEventListener('change',e=>{const t=e.target.dataset.rs;if(t){rk.u[t]=e.target.value;rkMal()}});
+$('rkL').addEventListener('click',e=>{const b=e.target.closest('[data-rk]');if(!b)return;rkAus.has(b.dataset.rk)?rkAus.delete(b.dataset.rk):rkAus.add(b.dataset.rk);const y=$('rkL').scrollTop;rkMal();$('rkL').scrollTop=y;$('rkL').querySelector(`[data-rk="${CSS.escape(b.dataset.rk)}"]`)?.focus()});
+$('rkZ').onclick=rkAuf;$('rkZu').onclick=()=>$('rk').close();$('rkOk').onclick=()=>rkFertig(true);$('rkWeg').onclick=()=>rkFertig(false);
+
+window.APP={reisen:(R,frisch)=>{rkR=R;if(bereit&&eigenFrisch&&!leer()&&!rk&&frisch){rk={seit:Date.now(),u:{},v:{},alt:[],offen:[]};rk.alt=R.filter(t=>{const u=rkPasst(t),z=u&&T.reduce((m,b)=>!b[1]&&b[2]===rkKat()&&b[3]===u&&b[0]>m?b[0]:m,'');return z&&rkJahr(u)>+z.slice(2,4)}).map(t=>t.id);rk.offen=[...rk.alt];rkSpeichern()}if(bereit)zeig();return rkNeu().map(t=>t.id)},
+ reiseEintraege:(X,frisch)=>{rkX=X;rkFrisch=frisch;if(bereit&&eigenFrisch)rkAbgleich();if(bereit&&!document.querySelector('dialog[open]'))zeig();else if($('rk').open)rkMal()},anmelden:()=>{$('anm').hidden=false},verbunden:w=>{wolke=w;$('anm').hidden=true;
  w.beobachten((docs,neuDaten,ausCache,wartet)=>{
   if(neuDaten||!bereit)uebernehmen(docs);
-  sync.wartet=wartet;if(!ausCache&&!wartet){sync.zeit=Date.now();try{localStorage.setItem('ausgaben.sync',sync.zeit)}catch{}}
+  sync.wartet=wartet;const erst=!ausCache&&!eigenFrisch;if(erst)eigenFrisch=true;if(!ausCache&&!wartet){sync.zeit=Date.now();try{localStorage.setItem('ausgaben.sync',sync.zeit)}catch{}}
   if($('pro').open)proStand();
   if(leer()&&ausCache){$('pillT').textContent='Lädt …';return}
   zeigStart(leer());
-  if(!bereit){bereit=true;setP('jahr',heute());zeig()}else if(neuDaten&&!zg)zeig()
+  if(!bereit){bereit=true;setP('jahr',heute());zeig();window.APP.nochmal?.()}else if(neuDaten&&!zg)zeig();if(erst||neuDaten&&!rk)window.APP.nochmal?.()
  },e=>{console.error(e);$('anm').hidden=false;meldung(e.code==='permission-denied'?`Das Konto ${w.email} hat keinen Zugriff. Prüfe die Regeln in Firebase oder melde dich mit einem anderen Konto an.`:'Die Daten konnten nicht geladen werden. Bitte öffne die App neu.');$('anmW').hidden=false})}};
 
 // Startdatei (Buchungen, Kategorien, Budgets): nur in eine leere App, sonst werden bloß fehlende Buchungen ergänzt
@@ -591,7 +642,7 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch((
 import {CFG} from "./config.js";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,writeBatch,deleteField,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,writeBatch,deleteField,onSnapshot,query,where} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const app=initializeApp(CFG),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
 const $=i=>document.getElementById(i),melde=e=>{$("anmT").textContent="Anmeldung fehlgeschlagen: "+(e.code||e.message||"")};
 const anmelden=async()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});$("anmT").textContent="";try{await signInWithPopup(auth,p)}catch(e){if(/popup-blocked|operation-not-supported/.test(e.code||""))signInWithRedirect(auth,p).catch(melde);else if(!/popup-closed|cancelled-popup/.test(e.code||""))melde(e)}};
@@ -602,6 +653,11 @@ onAuthStateChanged(auth,u=>{if(da)return;if(!u)return window.APP.anmelden();da=t
  window.APP.verbunden({email:u.email,
   buchungen:J=>{const b=writeBatch(db);for(const[d,f]of Object.entries(J)){const o={};for(const[k,v]of Object.entries(f))o[k]=v===null?deleteField():v;b.set(doc(col,d),{b:o},{merge:true})}return b.commit()},
   einst:j=>setDoc(doc(col,"einst"),{j,zeit:Date.now()}),
+  reise:j=>setDoc(doc(col,"reise"),{j,zeit:Date.now()}),
   beobachten:(cb,err)=>onSnapshot(col,{includeMetadataChanges:true},s=>cb(s.docs.map(d=>[d.id,d.data()]),s.docChanges().length>0,s.metadata.fromCache,s.metadata.hasPendingWrites),err)});
-});
+ // Reisekasse nur lesen; Einträge nur von Reisen, die nach dem Verknüpfen angelegt wurden
+ const Z=s=>s.docs.map(d=>({id:d.id,...d.data()})),still=e=>console.warn("Reisekasse",e.code||e);let ab=null,wer="";
+ onSnapshot(collection(db,"trips"),{includeMetadataChanges:true},s=>{window.APP.trips=[Z(s),!s.metadata.fromCache];neu()},still);
+ const neu=()=>{const ids=window.APP.trips?window.APP.reisen(...window.APP.trips).slice(-30):[],w=ids.join();if(w===wer)return;wer=w;ab?.();ab=ids.length?onSnapshot(query(collection(db,"expenses"),where("trip","in",ids)),{includeMetadataChanges:true},s=>window.APP.reiseEintraege(Z(s),!s.metadata.fromCache),still):null};
+ window.APP.nochmal=neu});
 </script></body></html>
