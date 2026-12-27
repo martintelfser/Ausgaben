@@ -432,7 +432,7 @@ const malen=()=>{const r=rows(),s=sum(r,1)-sum(r,0);$('standB').textContent=eur(
  for(const b of['zur','vor'])$(b).style.visibility=tab!=='bud'&&(p.m==='alles'||p.m==='frei')?'hidden':'';
  for(const t of['kat','bu','bud','ue'])$('v-'+t).hidden=t!==tab;if(tab!=='kat')bearb=false;$('stift').hidden=tab!=='kat';$('stift').className=bearb?'an':'';$('stift').innerHTML=bearb?'Fertig':ic('pencil');$('stift').setAttribute('aria-label',bearb?'Bearbeiten beenden':'Kategorien bearbeiten');$('standH').hidden=!bearb;$('standT').hidden=$('standB').hidden=bearb;$('zurZeile').hidden=bearb;
  const nurT={ue:'Vergleich',bud:'Budget'}[tab];$('stand').className=nurT?'nurT':'';if(nurT){$('standT').textContent=nurT;$('standB').hidden=true}else $('standT').textContent='Saldo';$('profil').hidden=bearb;$('plus').hidden=tab!=='bu';
- $('nav').innerHTML=[['kat','chart-donut','Kategorien'],['bu','receipt','Transaktionen',rkOffen().length],['bud','wallet','Budget'],['ue','chart-bar','Vergleich']].map(([i,c,n,z])=>`<button data-t="${i}"${tab===i?' aria-current="page"':''}><span>${ic(c)}${z?`<em aria-label="${z} neue aus der Reisekasse">${z}</em>`:''}</span>${n}</button>`).join('');
+ $('nav').innerHTML=[['kat','chart-donut','Kategorien'],['bud','wallet','Budget'],['bu','receipt','Transaktionen',rkOffen().length],['ue','chart-bar','Vergleich']].map(([i,c,n,z])=>`<button data-t="${i}"${tab===i?' aria-current="page"':''}><span>${ic(c)}${z?`<em aria-label="${z} neue aus der Reisekasse">${z}</em>`:''}</span>${n}</button>`).join('');
  ({kat:zKat,bu:zBu,bud:zBud,ue:zUe})[tab](r)};
 let tt;const toast=s=>{$('toast').textContent=s;$('toast').classList.add('da');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('da'),3500)};
 
