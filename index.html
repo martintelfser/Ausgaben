@@ -165,7 +165,7 @@ header{position:relative;background:var(--top);padding:calc(10px + env(safe-area
 #gitter>.kat:nth-child(3),#gitter>.kat:nth-child(4n+11){position:relative;left:2cqw}#gitter>.kat:nth-child(4),#gitter>.kat:nth-child(4n+12){position:relative;left:-2cqw}#gitter>.kat.b{left:0}
 .kat{text-align:center;font-size:13px;line-height:17px}.kat>span:not(.rund){margin:0 -6px}.kat span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kat .rund{width:clamp(28px,calc(var(--R) - 42px),54px);height:auto;aspect-ratio:1;margin:3px auto}.kat .i{width:50%;height:50%}.kat b{font-weight:600;white-space:nowrap}
-.kat.leer .rund{opacity:.42}.kat.leer b{font-weight:400}.kat{color:var(--t,var(--k))}.kat span:not(.rund){font-weight:500}
+.kat.leer .rund{opacity:.42}.kat.leer b{font-weight:400}.kat{color:var(--k)}.kat span:not(.rund){font-weight:500}
 .kat.b{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:16px;outline:1.5px dashed var(--line);outline-offset:1px}.kat.b b{font-weight:400;font-size:13px}.kat.zieh{opacity:.25}
 .geist{position:fixed;z-index:9;pointer-events:none;background:var(--card);border-radius:16px;box-shadow:0 8px 24px #0005;transform:translate(-50%,-55%) scale(1.08)}
 #ring{grid-column:2/4;grid-row:2/4;position:relative;align-self:center;justify-self:center;aspect-ratio:1;width:min(100%,calc(var(--U)*.451 + 6px))}
@@ -342,7 +342,7 @@ const zKat=r=>{const L=art?E:A,g=new Map(grp(r.filter(x=>x[1]===art),2)),s=sum(r
  if(!sp)ring=`<circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--line)" stroke-width="7"/>`;
  const spE=sum(r,1),spS=spE-sum(r,0),spq=spE&&spS>0?Math.floor(spS/spE*100):null;
  $('gitter').innerHTML=`<button id="ring" aria-label="${art?'Einnahmen':'Ausgaben'} ${eur(s)}, ${art?'Ausgaben':'Einnahmen'} ${eur(sum(r,1-art))}${spq===null?'':`, ${spq} Prozent gespart`}. Tippen zum Wechseln"><svg viewBox="0 0 100 100" aria-hidden="true">${ring}</svg><div><strong class="${art?'ein':'aus'}">${eur(s)}</strong><em>${ic('arrows-exchange')}</em><strong class="${art?'aus':'ein'}">${eur(sum(r,1-art))}</strong>${spq===null?'':`<span id="spq">${ic('pig-money')}${spq} %</span>`}</div></button>`+
- L.filter(k=>bearb||!k[3]).map((k,i)=>`<button class="kat${g.get(k[0])||bearb&&!k[3]?'':' leer'}${bearb?' b':''}" style="--k:${hell(k)};--t:${licht(k[1])?alsT(k[1]):hell(k)};order:${i}" data-k="${esc(k[0])}"${bearb?` aria-label="${esc(k[0])} bearbeiten"`:''}><span>${esc(k[0])}</span>${rund(k)}<b>${bearb?(k[3]?'ausgeblendet':'bearbeiten'):eur(g.get(k[0])||0)}</b></button>`).join('')+(bearb?`<button class="kat b" id="katNeu" style="order:999;--k:var(--ink)"><span>Neu</span><span class="rund" style="background:#5353c6">${ic('plus')}</span><b>hinzufügen</b></button>`:'')};
+ L.filter(k=>bearb||!k[3]).map((k,i)=>`<button class="kat${g.get(k[0])||bearb&&!k[3]?'':' leer'}${bearb?' b':''}" style="--k:${hell(k)};order:${i}" data-k="${esc(k[0])}"${bearb?` aria-label="${esc(k[0])} bearbeiten"`:''}><span>${esc(k[0])}</span>${rund(k)}<b>${bearb?(k[3]?'ausgeblendet':'bearbeiten'):eur(g.get(k[0])||0)}</b></button>`).join('')+(bearb?`<button class="kat b" id="katNeu" style="order:999;--k:var(--ink)"><span>Neu</span><span class="rund" style="background:#5353c6">${ic('plus')}</span><b>hinzufügen</b></button>`:'')};
 
 let fk=null;
 const zBu=r=>{const rn=rkOffen().length;$('rkZ').hidden=!rn;$('rkZ').innerHTML=ic('luggage')+`<span>${rn} ${rn===1?'Eintrag':'Einträge'} aus der Reisekasse</span>`+ic('chevron-right');
