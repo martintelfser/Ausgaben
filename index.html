@@ -450,7 +450,7 @@ let gsAuf=null;const orte=L=>{const K=s=>s.toLowerCase().replace(/(^|[^a-zäöü
  for(const e of E){const k=z.get(e.k)>1?e.k:B.find(b=>e.g.includes(b))||e.k,o=m.get(k)||{c:0,x:0,z:{}};if(e.k===k)o.z[e.s]=(o.z[e.s]||0)+1;o.c+=e.c;o.x++;m.set(k,o)}return[...m.values()].map(o=>({c:o.c,x:o.x,n:Object.entries(o.z).sort((x,y)=>y[1]-x[1]||x[0].length-y[0].length)[0]?.[0]||'Ohne Notiz'})).sort((x,y)=>y.c-x.c)};
 const gastro=y=>{const R=T.filter(t=>!t[1]&&t[0].slice(0,4)===y&&wz(t[2])===201232619),su=L=>L.reduce((s,t)=>s+t[4],0),g=su(R);if(g<=0||su(R.filter(t=>(!t[3]||t[3]==='Sonstiges')&&!(t[5]||'').trim()))>g*.1)return'';
  const te=(n,L,c)=>{const a=su(L),O=orte(L),v=gsAuf===n||O.length<13?O:O.slice(0,10);
-  return`<div style="--f:${c}"><h4>${n}<b>${e0(a)}</b><small>${Math.round(a/g*100)} %</small></h4>${v.map(o=>`<p><span>${esc(o.n)}<small><i>${o.x}×</i> Ø ${e0(o.c/o.x)}</small></span><b>${e0(o.c).replace(' ','\u202f')}</b></p>`).join('')}${O.length>12?`<button data-gs="${n}" aria-expanded="${gsAuf===n}">${gsAuf===n?'Weniger anzeigen':`Alle ${O.length} anzeigen`}</button>`:''}</div>`};
+  return`<div style="--f:${c}"><h4>${n}<b>${(a/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})} €</b><small>${Math.round(a/g*100)} %</small></h4>${v.map(o=>`<p><span>${esc(o.n)}<small><i>${o.x}×</i> Ø ${e0(o.c/o.x)}</small></span><b>${e0(o.c).replace(' ','\u202f')}</b></p>`).join('')}${O.length>12?`<button data-gs="${n}" aria-expanded="${gsAuf===n}">${gsAuf===n?'Weniger anzeigen':`Alle ${O.length} anzeigen`}</button>`:''}</div>`};
  return`<h3 class="gsh">${esc(R[0][2])}<small>${e0(g)}</small></h3><div class="gs">${te('Gastronomie',R.filter(t=>!imLaden(t)),'#8a5fc9')}${te('Supermarkt',R.filter(imLaden),'#2f86cf')}</div>`};
 const zBud=()=>{const y=String(bj),V=$('v-bud'),h=heute(),lauf=y===h.slice(0,4),X=A.map(k=>({k,b:budget(y,k[0])})),M=X.filter(x=>x.b),knopf=`<button id="budKnopf">${ic('pencil')}<span>Budget ${y} ${M.length?'bearbeiten':'eintragen'}</span>${ic('chevron-right')}</button>`;
  const nr=rkFrei().map(([id,n])=>`<div class="nr"><button data-nr="${esc(n)}">${ic('luggage')}<span>Neue Reise ${esc(n)}<small>Budget festlegen</small></span>${ic('chevron-right')}</button><button data-nx="${esc(id)}" aria-label="Hinweis zu ${esc(n)} ausblenden">${ic('x')}</button></div>`).join('');
@@ -515,7 +515,8 @@ const tipp=(x,z)=>{const l=x.split(/[÷×−+]/).pop();
  else{if(/,\d\d$/.test(l)||l.replace(',','').length>8)return x;if(z==='00'&&(!l||l==='0'))return x;if(/,\d$/.test(l)&&z==='00')z='0';x=l==='0'?x.slice(0,-1)+z:x+z}return x};
 const taste=z=>{$('fehler').textContent='';ed.x=tipp(ed.x,z);malB()};
 const alsX=x=>(x||'0').replace(/(\d+)(,\d*)?/g,(m,g,k)=>g.replace(/\B(?=(\d{3})+$)/g,'.')+(k||''));
-const sort=()=>T.sort((a,b)=>a[0]<b[0]?1:a[0]>b[0]?-1:0);
+// Neueste zuerst, auch innerhalb eines Tages: Die Kennung beginnt mit dem Zeitpunkt der Eingabe. Die übernommenen alten Daten (s…) behalten ihre Reihenfolge
+const sort=()=>{const R=new Map(rkX.map(x=>['rk'+x.id,+x.created||0])),z=t=>t[6].startsWith('rk')?R.get(t[6])||0:t[6].length===14?parseInt(t[6].slice(0,8),36):0;return T.sort((a,b)=>a[0]<b[0]?1:a[0]>b[0]?-1:z(b)-z(a)||(a[6]<b[6]?-1:a[6]>b[6]?1:0))};
 const speichern=()=>{const c=rechne(ed.x);if(!(c>0)||!isFinite(c)){$('fehler').textContent='Bitte zuerst einen Betrag eingeben.';return}
  const n=[ed.d||heute(),ed.t,ed.k,ed.sub,c,$('notiz').value.trim()];if(ed.row){const alt=ed.row[0];ed.row.splice(0,6,...n);sichern([ed.row],alt.slice(0,4)!==n[0].slice(0,4)?[[ed.row[6],alt]]:[])}else{n.push(neueId());T.unshift(n);sichern([n])}sort();$('ein').close();zeig();toast(`${ed.k}: ${eur(c)} ${ed.row?'geändert':'eingetragen'}`)};
 
@@ -553,7 +554,7 @@ $('csv').addEventListener('change',async e=>{const d=e.target.files[0];e.target.
  if(x.trimStart().startsWith('{'))return startdaten(x);
  const P=csvPruef(x);if(!P)return hinweis('Diese Datei passt nicht. Erwartet wird eine CSV-Datei im Format von 1Money oder aus dieser App.');if(!$('pro').open)proAuf();impN=P.neuR;const z=n=>n.toLocaleString('de-DE'),bu=n=>z(n)+(n===1?' Buchung':' Buchungen');
  proSag(`${d.name}: ${P.neuR.length===1?'1 neue Buchung':z(P.neuR.length)+' neue Buchungen'}, ${z(P.schon)} schon vorhanden${P.schlecht?`, ${P.schlecht===1?'1 Zeile':z(P.schlecht)+' Zeilen'} nicht lesbar`:''}.`);if(impN.length){const b=document.createElement('button');b.id='impOk';b.textContent=bu(impN.length)+' importieren';$('proI').append(b)}});
-const impOk=()=>{for(const t of impN){const L=t[1]?E:A;if(!L.some(k=>k[0]===t[2])){L.push([t[2],'#74727c','dots',0,0,0]);if(!t[1])Z.push([t[2],t[2],null,0,0])}if(t[3]){const u=uk(t[1],t[2]);if(!u.some(x=>x[0]===t[3]))u.push([t[3],0,''])}t[6]=neueId();T.push(t)}sichern(impN);einst();const n=impN.length;impN=null;sort();zeig();proSag(`${n.toLocaleString('de-DE')} ${n===1?'Buchung':'Buchungen'} importiert.`)};
+const impOk=()=>{const st=Date.now().toString(36);for(const[i,t]of impN.entries()){const L=t[1]?E:A;if(!L.some(k=>k[0]===t[2])){L.push([t[2],'#74727c','dots',0,0,0]);if(!t[1])Z.push([t[2],t[2],null,0,0])}if(t[3]){const u=uk(t[1],t[2]);if(!u.some(x=>x[0]===t[3]))u.push([t[3],0,''])}t[6]=st+i.toString(36).padStart(6,'0');T.push(t)}sichern(impN);einst();const n=impN.length;impN=null;sort();zeig();proSag(`${n.toLocaleString('de-DE')} ${n===1?'Buchung':'Buchungen'} importiert.`)};
 const deur=c=>eur(c).replace(/ €$/,'<small> €</small>');
 let dk=null;const detAuf=k=>{dk=k;const o=kat(art,k),R=rows(),x=R.filter(t=>t[1]===art&&t[2]===k),s=sum(x,art),ges=sum(R,art),P=(a,b)=>b?a/b*100:0,z=v=>v>0&&v<.5?'<1':Math.round(v),m=new Map(grp(x,3)),L=[...uk(art,k).map(u=>u[0]).filter(n=>m.has(n)),...(m.has('')?['']:[])];
  farbeAn($('det'),o[1]);
@@ -733,7 +734,7 @@ $('rkL').addEventListener('click',e=>{const b=e.target.closest('[data-rk]');if(!
 $('rkZ').onclick=rkAuf;$('rkZu').onclick=()=>$('rk').close();$('rkOk').onclick=()=>rkFertig(true);$('rkWeg').onclick=()=>rkFertig(false);
 
 window.APP={reisen:(R,frisch)=>{rkR=R;if(bereit&&eigenFrisch&&!leer()&&!rk&&frisch){rk={seit:Date.now(),u:{},v:{},alt:[],offen:[]};rk.alt=R.filter(t=>{const u=rkPasst(t),z=u&&T.reduce((m,b)=>!b[1]&&b[2]===rkKat()&&b[3]===u&&b[0]>m?b[0]:m,'');return z&&rkJahr(u)>+z.slice(2,4)}).map(t=>t.id);rk.offen=[...rk.alt];rkSpeichern()}rkPflege(frisch);if(bereit&&!document.querySelector('dialog[open]'))zeig();return rkNeu().map(t=>t.id)},
- reiseEintraege:(X,frisch)=>{rkX=X;rkFrisch=frisch;if(bereit&&eigenFrisch)rkAbgleich();rkPflege(frisch);if(bereit&&!document.querySelector('dialog[open]'))zeig();else if($('rk').open)rkMal()},anmelden:()=>{$('anm').hidden=false},verbunden:w=>{wolke=w;$('anm').hidden=true;
+ reiseEintraege:(X,frisch)=>{rkX=X;rkFrisch=frisch;if(bereit&&eigenFrisch)rkAbgleich();rkPflege(frisch);if(bereit&&!document.querySelector('dialog[open]')){sort();zeig()}else if($('rk').open)rkMal()},anmelden:()=>{$('anm').hidden=false},verbunden:w=>{wolke=w;$('anm').hidden=true;
  w.beobachten((docs,neuDaten,ausCache,wartet)=>{
   if(neuDaten||!bereit)uebernehmen(docs);
   sync.wartet=wartet;const erst=!ausCache&&!eigenFrisch;if(erst)eigenFrisch=true;if(!ausCache&&!wartet){sync.zeit=Date.now();try{localStorage.setItem('ausgaben.sync',sync.zeit)}catch{}}
